@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Abimbola's virgin mosquitoes</title>
-<meta name="claude:search" content="A playful gift page for Abimbola starring two cartoon mosquitoes, one female and one male, both virgins, both pregnant, both tattooed with Abimbola's name. Tap, drag, feed, peek and swat until the babies arrive and spell a name in the air. Flat yellow background with big red bellies. A silly virtual pet toy and love note.">
+<title>Your virgin mosquitoes</title>
+<meta name="claude:search" content="A playful gift page starring two cartoon mosquitoes, one female and one male, both virgins, both pregnant, each with their own name tattooed on the belly. Tap, drag, feed, peek and swat until the babies arrive and spell a name in the air. Flat yellow background with big red bellies. A silly virtual pet toy and love note.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@600;800&family=Titan+One&display=swap">
 <style>
@@ -89,10 +89,10 @@ figure:last-of-type{justify-self:end}
 <body>
 <section id="stage">
   <header>
-    <h1>Abimbola, your virgin mosquito is here</h1>
+    <h1>Your virgin mosquito is here</h1>
     <p>I got you two. Both virgins, both pregnant. Please don't ask them how.</p>
   </header>
-  <div id="pair"><div id="sign" aria-hidden="true">Leave room for Abimbola</div></div>
+  <div id="pair"><div id="sign" aria-hidden="true">No kissing. Virgins!</div></div>
   <div id="acts">
     <button id="feed">Feed them AC blood</button>
     <button id="peek">Peek in the bellies</button>
@@ -108,7 +108,7 @@ figure:last-of-type{justify-self:end}
   <div class="lead">
     <h2>Yes, there is paperwork</h2>
     <p>I wasn't going to bring you just any mosquito off the street. These two were checked wing by wing. Only your stamp is missing.</p>
-    <button id="ok">Stamp it, Abimbola</button>
+    <button id="ok">Stamp it</button>
   </div>
   <div class="cert">
     <table>
@@ -118,18 +118,18 @@ figure:last-of-type{justify-self:end}
         <tr><th>Virgin</th><td>Yes</td><td>Yes, and proud</td></tr>
         <tr><th>Pregnant</th><td>Very</td><td>Also very</td></tr>
         <tr><th>Blood group</th><td>AC</td><td>AC</td></tr>
-        <tr><th>Tattoo</th><td>Abimbola</td><td>Abimbola</td></tr>
+        <tr><th>Tattoo</th><td>Own name</td><td>Own name, in case he forgets</td></tr>
         <tr><th>Has bitten you</th><td>Never</td><td>Wouldn't dare</td></tr>
       </tbody>
     </table>
-    <p class="foot">Doctors say none of this is possible. Doctors haven't met Abimbola.</p>
+    <p class="foot">Doctors say none of this is possible. Doctors haven't met these two.</p>
     <div id="stamp" role="status"></div>
   </div>
 </div></section>
 
 <section id="note">
   <h2>I said I'd bring you one, so I did</h2>
-  <p>Other people get flowers. You get two expectant mosquitoes with your name on their bellies. I didn't forget you today, Abimbola.</p>
+  <p>Other people get flowers. You get two expectant mosquitoes with matching tattoos. I didn't forget you today, Abimbola.</p>
 </section>
 
 <div id="nursery" role="dialog" aria-modal="true" aria-label="The babies have arrived"><canvas aria-hidden="true"></canvas><div><p id="line" aria-live="polite"></p><button id="back">Back to the proud parents</button></div></div>
@@ -171,18 +171,18 @@ function draw(k){
   <g class="lid"><circle cx="288" cy="128" r="17" fill="#4a1c33"/><circle cx="318" cy="126" r="17" fill="#4a1c33"/><path d="M276 130q12 10 24 0M307 128q11 10 22 0" stroke="#fff8e6" stroke-width="4" stroke-linecap="round" fill="none"/></g>
   ${m?'':'<path d="M275 116l-9-7M283 111l-5-10M329 113l8-7M322 109l4-9" stroke="#2e0f20" stroke-width="4" stroke-linecap="round"/>'}
   <circle cx="277" cy="150" r="7" fill="#ff7f8f"/><path d="M292 154q10 10 21 1" stroke="#fff8e6" stroke-width="4" stroke-linecap="round" fill="none"/>${extra}</g>
-  <g class="tat" style="transform-origin:${bx}px 235px"><g fill="#2e0f20" text-anchor="middle"><text x="${bx}" y="244" font-family="Lobster,cursive" font-size="50">Abimbola</text>
+  <g class="tat" style="transform-origin:${bx}px 235px"><g fill="#2e0f20" text-anchor="middle"><text x="${bx}" y="244" font-family="Lobster,cursive" font-size="50">${m?'Zimbola':'Buzzola'}</text>
   <path d="M${bx} 304c-28-18-20-38-8-36q6 1 8 8q2-7 8-8c12-2 20 18-8 36Z"/><path d="M${bx-62} 262q22 14 44 6M${bx+62} 262q-22 14-44 6" fill="none" stroke="#2e0f20" stroke-width="4" stroke-linecap="round"/></g>
   <g class="scan"><circle cx="${bx}" cy="235" r="82" fill="#2e0f20" stroke="#fff8e6" stroke-width="7"/>${larva(bx-34,208,10)}${larva(bx+26,200,-20)}${larva(bx-4,254,40)}<path d="M${bx+42} 262c-16-10-12-22-5-21q4 1 5 5q1-4 5-5c7-1 11 11-5 21Z" fill="#e2183f"/></g></g></svg>`;
 }
 
 /* ---------- the pair ---------- */
 const lines={
-f:["I'm glowing. Also, I'm leaking.","Abimbola tapped me! Tell everybody.","The tattoo hurt. You're worth it.","I've never even held a wing.","The babies kick when they hear your name.","Careful, that's my good leg.","I crave suya at 2 a.m."],
-m:["Male and pregnant. Next question.","My back hurts, Abimbola.","I cried getting this tattoo.","I'm saving myself. Clearly it didn't work.","Do I look fat in this blood?","Tell her I said bzzz.","My ankles are swollen. All six."]};
+f:["I'm glowing. Also, I'm leaking.","She tapped me! Tell everybody.","The tattoo hurt. I'd do it again.","I've never even held a wing.","The babies kick when you're around.","Careful, that's my good leg.","I crave suya at 2 a.m."],
+m:["Male and pregnant. Next question.","My back hurts. All of it.","I cried getting this tattoo.","I'm saving myself. Clearly it didn't work.","Do I look fat in this blood?","Bzzz. That means I like you.","My ankles are swollen. All six."]};
 const bugs=['f','m'].map((k,i)=>{
   const el=document.createElement('figure'),name=i?'Zimbola':'Buzzola';
-  el.innerHTML=`<button class="bug" id="bug-${k}" aria-label="Tap ${name}, the pregnant ${i?'male':'female'} mosquito tattooed Abimbola">${draw(k)}</button><span class="say" role="status"></span><figcaption>${name}, ${i?'the father-to-be':'the mother-to-be'}</figcaption>`;
+  el.innerHTML=`<button class="bug" id="bug-${k}" aria-label="Tap ${name}, the pregnant ${i?'male':'female'} mosquito">${draw(k)}</button><span class="say" role="status"></span><figcaption>${name}, ${i?'the father-to-be':'the mother-to-be'}</figcaption>`;
   pair.append(el);
   return{k,i,el,btn:el.firstChild,say:el.children[1],eyes:el.querySelector('.eyes'),x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:0,spin:0,s:1,last:-1};
 });
@@ -208,7 +208,7 @@ function care(){
   taps++;const left=NEED-taps,b=$('birth');
   b.style.setProperty('--p',taps/NEED*100+'%');
   b.textContent=left?`Babies due in ${left} tap${left>1?'s':''}`:'Deliver the babies!';
-  if(!left){b.disabled=false;b.classList.add('go');speak(bugs[0],"Abimbola, it's time!");speak(bugs[1],"My water broke. All of it.")}
+  if(!left){b.disabled=false;b.classList.add('go');speak(bugs[0],"It's time! It's time!");speak(bugs[1],"My water broke. All of it.")}
 }
 
 /* ---------- tapping and dragging ---------- */
@@ -261,23 +261,23 @@ $('feed').onclick=()=>{
     };
   });
 };
-$('peek').onclick=()=>{care();bugs.forEach(b=>face(b,'peek',3200));speak(bugs[0],"They have your smile, Abimbola.");speak(bugs[1],"Three?! I was told two.")};
+$('peek').onclick=()=>{care();bugs.forEach(b=>face(b,'peek',3200));speak(bugs[0],"Aww, they have your smile.");speak(bugs[1],"Three?! I was told two.")};
 $('kiss').onclick=()=>{
   if(busy)return;care();
   const [a,b]=bugs.map(b=>b.btn.getBoundingClientRect()),wide=Math.abs(a.left-b.left)>a.width*.8,w=a.width;
   if(wide){bugs[0].tx=w*.12;bugs[1].tx=-w*.12}else{bugs[0].ty=20;bugs[1].ty=-20}
   bugs.forEach(b=>face(b,'shut',900));
-  setTimeout(()=>{$('sign').classList.add('on');bugs.forEach(b=>{b.tx=(b.i?1:-1)*(wide?w*.1:0);b.ty=0;b.vx+=(b.i?1:-1)*16});speak(bugs[0],"We're virgins, please!");speak(bugs[1],"Not in front of Abimbola.")},800);
+  setTimeout(()=>{$('sign').classList.add('on');bugs.forEach(b=>{b.tx=(b.i?1:-1)*(wide?w*.1:0);b.ty=0;b.vx+=(b.i?1:-1)*16});speak(bugs[0],"We're virgins, please!");speak(bugs[1],"Not in front of our guest.")},800);
   hold(3300,()=>{$('sign').classList.remove('on');bugs.forEach(b=>b.tx=0)});
 };
 $('swat').onclick=()=>{
   if(busy)return;care();
   $('shoe').animate([{transform:'translate(60vw,-20vh) rotate(60deg)',opacity:1},{transform:'translate(-50%,10vh) rotate(-20deg)',opacity:1,offset:.45},{transform:'translate(-50%,10vh) rotate(-14deg)',opacity:1,offset:.65},{transform:'translate(-90vw,60vh) rotate(-90deg)',opacity:1}],{duration:calm?600:1100,easing:'ease-in-out'});
   bugs.forEach(b=>{b.tx=(b.i?1:-1)*50;b.ty=-30;if(!calm)b.spin=(b.i?1:-1)*360});
-  setTimeout(()=>{speak(bugs[0],"In my condition?!");speak(bugs[1],"Missed! Your name protects us.")},700);
+  setTimeout(()=>{speak(bugs[0],"In my condition?!");speak(bugs[1],"Missed! Too pregnant to hit.")},700);
   hold(1500,()=>bugs.forEach(b=>b.tx=b.ty=0));
 };
-$('ok').onclick=e=>{$('stamp').innerHTML='Approved by<br>Abimbola';$('stamp').classList.add('on');e.currentTarget.textContent='Stamped. It is official';bugs.forEach(b=>speak(b,"We're official!"))};
+$('ok').onclick=e=>{$('stamp').innerHTML='Certified<br>virgins';$('stamp').classList.add('on');e.currentTarget.textContent='Stamped. It is official';bugs.forEach(b=>speak(b,"We're official!"))};
 
 /* ---------- sound ---------- */
 let ac,gain,osc=[];
@@ -342,8 +342,8 @@ function leave(){
 $('back').onclick=leave;
 nur.addEventListener('keydown',e=>{if(e.key==='Escape')leave();if(e.key==='Tab')e.preventDefault()});
 addEventListener('resize',()=>{if(run){size();show(phase)}});
-setTimeout(()=>speak(bugs[0],"Abimbola! We've been waiting for you."),900);
-setTimeout(()=>speak(bugs[1],"Look, we got your name done!"),1900);
+setTimeout(()=>speak(bugs[0],"You came! We've been waiting."),900);
+setTimeout(()=>speak(bugs[1],"Look, we got tattoos!"),1900);
 }
 </script>
 </body>
