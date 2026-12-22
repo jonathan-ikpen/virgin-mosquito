@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abimbola's virgin mosquitoes</title>
+<meta name="claude:search" content="A playful gift page for Abimbola starring two cartoon mosquitoes, one female and one male, both virgins, both pregnant, both tattooed with Abimbola's name. Tap, drag, feed, peek and swat until the babies arrive and spell a name in the air. Flat yellow background with big red bellies. A silly virtual pet toy and love note.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@600;800&family=Titan+One&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffc93c;--ink:#2e0f20;--red:#e2183f;--milk:#fff8e6}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--sun);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,5.2vw,52px)/1.05 "Titan One",Nunito,sans-serif;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+button{font:800 16px/1.2 Nunito,system-ui,sans-serif;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+
+#stage{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:clamp(18px,3vw,36px) max(16px,4vw) 22px;overflow:clip}
+header{text-align:center;display:grid;gap:8px;justify-items:center}
+#pair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;max-width:1240px;width:100%;margin:auto}
+figure{position:relative;margin:0;width:min(100%,58vh);will-change:transform}
+.bug{display:block;width:100%;padding:0;border:0;background:none;border-radius:40px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.bug:active{cursor:grabbing}
+.bug svg{display:block;width:100%;overflow:visible}
+figcaption{text-align:center;font-weight:800;margin-top:-4px}
+.say{position:absolute;z-index:3;bottom:84%;left:50%;translate:-50% 0;width:max-content;max-width:min(250px,64vw);background:var(--milk);padding:10px 16px;border-radius:20px;font-weight:800;line-height:1.3;text-align:center;opacity:0;scale:.6;transition:.2s;pointer-events:none}
+.say.on{opacity:1;scale:1}
+.wing{animation:flap .11s linear infinite alternate}
+.wing.b{animation-delay:-.05s}
+@keyframes flap{to{transform:rotate(13deg) scaleY(.86)}}
+.belly,.tat{transition:transform .5s cubic-bezier(.3,2.2,.5,1);transform:scale(var(--s,1))}
+.scan{opacity:0;transition:opacity .3s}.peek .scan{opacity:1}
+.larva{animation:wig .5s ease-in-out infinite alternate}
+@keyframes wig{to{transform:rotate(16deg)}}
+.lid{opacity:0}.shut .lid{opacity:1}
+
+#acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;z-index:4}
+#acts button{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--milk)}
+#acts button:hover{background:#fff}
+#acts button:active{translate:0 2px}
+#acts #birth{flex-basis:100%;max-width:440px;min-height:58px;border-radius:29px;color:#fff;font-size:18px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--ink) var(--p,0%))}
+#birth:disabled{cursor:default}
+#birth.go{animation:beat .6s ease-in-out infinite alternate}
+@keyframes beat{to{scale:1.05}}
+
+.fx{position:absolute;pointer-events:none;z-index:5;left:0;top:0}
+#sign{position:absolute;z-index:4;left:50%;top:50%;translate:-50% -50%;width:150px;padding:16px 10px;border-radius:14px;background:var(--ink);color:var(--milk);text-align:center;font:400 21px/1.1 "Titan One",Nunito,sans-serif;transform:translateY(-120vh);transition:transform .45s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+#sign.on{transform:rotate(-4deg)}
+#shoe{position:absolute;z-index:6;width:min(38vw,240px);left:50%;top:30%;opacity:0;pointer-events:none}
+
+#papers{background:var(--red);color:var(--milk);padding:clamp(44px,7vw,88px) max(16px,5vw)}
+#papers>div{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{display:grid;gap:18px;justify-items:start}
+.lead button{min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--sun);color:var(--ink)}
+.cert{position:relative;background:var(--milk);color:var(--ink);padding:clamp(20px,3vw,36px);border-radius:10px;rotate:1.5deg}
+.cert table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
+.cert th,.cert td{text-align:left;padding:11px 8px 11px 0;border-bottom:2px solid #f0dfbd;vertical-align:top}
+.cert thead th{font:400 21px/1.1 "Titan One",Nunito,sans-serif}
+.cert tbody th{font-weight:600;width:27%}.cert td{font-weight:800}
+.cert .foot{margin-top:18px;min-height:76px;max-width:26ch}
+#stamp{position:absolute;right:16px;bottom:16px;border:5px solid var(--red);border-radius:12px;color:var(--red);padding:8px 14px;font:400 20px/1.1 "Titan One",Nunito,sans-serif;text-align:center;rotate:-10deg;opacity:0;scale:2.6}
+#stamp.on{opacity:1;scale:1;transition:scale .22s ease-in,opacity .1s}
+#note{padding:clamp(52px,8vw,110px) max(16px,5vw);text-align:center;display:grid;gap:16px;justify-items:center}
+#note p{font-size:19px}
+
+#nursery{position:fixed;inset:0;z-index:20;background:var(--sun);display:none}
+#nursery.on{display:block}
+#nursery canvas{position:absolute;inset:0;width:100%;height:100%}
+#nursery div{position:absolute;inset:auto 16px max(28px,6vh);display:grid;gap:16px;justify-items:center;text-align:center}
+#nursery button{min-height:50px;padding:0 26px;border:0;border-radius:25px;background:var(--ink);color:var(--milk)}
+
+@media(max-width:600px){
+#pair{grid-template-columns:minmax(0,1fr);gap:0}
+#stage{padding-top:14px;padding-bottom:14px}h1{font-size:30px}header{gap:4px}header p{font-size:16px;line-height:1.35}
+figure{width:min(66vw,26vh)}figcaption{display:none}.say{bottom:80%;font-size:15px;padding:8px 13px}
+#sign{left:20%;top:62%;width:116px;font-size:17px}
+figure:first-child{justify-self:start}
+figure:last-of-type{justify-self:end}
+.say{left:70%}figure:last-of-type .say{left:32%}
+#papers>div{grid-template-columns:minmax(0,1fr)}
+#acts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#acts button{padding:0 6px;grid-column:span 2;font-size:15px}#acts #feed,#acts #peek{grid-column:span 3}#acts #birth{grid-column:1/-1;max-width:none;width:100%;min-height:52px}
+.cert{rotate:.6deg;padding-bottom:92px}.cert .foot{min-height:0}
+.cert table{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="stage">
+  <header>
+    <h1>Abimbola, your virgin mosquito is here</h1>
+    <p>I got you two. Both virgins, both pregnant. Please don't ask them how.</p>
+  </header>
+  <div id="pair"><div id="sign" aria-hidden="true">Leave room for Abimbola</div></div>
+  <div id="acts">
+    <button id="feed">Feed them AC blood</button>
+    <button id="peek">Peek in the bellies</button>
+    <button id="kiss">Let them kiss</button>
+    <button id="swat">Swat them</button>
+    <button id="buzz" aria-pressed="false">Turn buzzing on</button>
+    <button id="birth" disabled>Babies due in 8 taps</button>
+  </div>
+  <svg id="shoe" viewBox="0 0 240 110" aria-hidden="true"><path d="M12 62C8 30 50 22 96 30c50 9 70 0 106 8 32 7 34 52 2 58-40 8-74-6-110 0C46 104 16 98 12 62Z" fill="#2e0f20"/><path d="M20 58C18 36 52 30 94 37c50 8 72 0 104 8 24 6 26 36 2 42-38 7-72-6-108 0C48 94 22 88 20 58Z" fill="#ff8a5c"/><path d="M88 34C96 4 150 2 164 40L150 92C140 62 112 56 96 90Z" fill="#e2183f"/><path d="M98 32c10-18 40-18 52 6" fill="none" stroke="#ff7f8f" stroke-width="5" stroke-linecap="round"/></svg>
+</section>
+
+<section id="papers"><div>
+  <div class="lead">
+    <h2>Yes, there is paperwork</h2>
+    <p>I wasn't going to bring you just any mosquito off the street. These two were checked wing by wing. Only your stamp is missing.</p>
+    <button id="ok">Stamp it, Abimbola</button>
+  </div>
+  <div class="cert">
+    <table>
+      <thead><tr><th><span hidden>Detail</span></th><th>Buzzola</th><th>Zimbola</th></tr></thead>
+      <tbody>
+        <tr><th>Sex</th><td>Female</td><td>Male</td></tr>
+        <tr><th>Virgin</th><td>Yes</td><td>Yes, and proud</td></tr>
+        <tr><th>Pregnant</th><td>Very</td><td>Also very</td></tr>
+        <tr><th>Blood group</th><td>AC</td><td>AC</td></tr>
+        <tr><th>Tattoo</th><td>Abimbola</td><td>Abimbola</td></tr>
+        <tr><th>Has bitten you</th><td>Never</td><td>Wouldn't dare</td></tr>
+      </tbody>
+    </table>
+    <p class="foot">Doctors say none of this is possible. Doctors haven't met Abimbola.</p>
+    <div id="stamp" role="status"></div>
+  </div>
+</div></section>
+
+<section id="note">
+  <h2>I said I'd bring you one, so I did</h2>
+  <p>Other people get flowers. You get two expectant mosquitoes with your name on their bellies. I didn't forget you today, Abimbola.</p>
+</section>
+
+<div id="nursery" role="dialog" aria-modal="true" aria-label="The babies have arrived"><canvas aria-hidden="true"></canvas><div><p id="line" aria-live="polite"></p><button id="back">Back to the proud parents</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),pair=$('pair'),stage=$('stage');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pick=a=>a[Math.random()*a.length|0];
+
+/* ---------- drawing: one mosquito facing right; the male is mirrored ---------- */
+const leg=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff8e6" stroke-width="8" stroke-dasharray="7 27" stroke-dashoffset="-22"/>`;
+const larva=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="larva"><path d="M0 0q14 10 8 26" fill="none" stroke="#ffc93c" stroke-width="9" stroke-linecap="round"/><circle r="12" fill="#ffc93c"/><circle cx="-4" cy="-2" r="2.4" fill="#2e0f20"/><circle cx="5" cy="-2" r="2.4" fill="#2e0f20"/><path d="M-3 4q3 3 6 0" stroke="#2e0f20" stroke-width="2" fill="none"/></g></g>`;
+function draw(k){
+  const m=k==='m',bx=m?250:150,o=`style="transform-origin:${150}px 235px"`;
+  const ant=m
+    ?['M306 100Q318 60 352 44','M290 98Q292 52 316 24'].map(d=>`<path d="${d}" fill="none" stroke="#2e0f20" stroke-width="20" stroke-dasharray="2.5 4"/><path d="${d}" fill="none" stroke="#2e0f20" stroke-width="4" stroke-linecap="round"/>`).join('')
+    :['M308 100Q322 62 356 54','M292 98Q298 54 326 32'].map(d=>`<path d="${d}" fill="none" stroke="#2e0f20" stroke-width="5" stroke-linecap="round"/>`).join('');
+  const extra=m
+    ?`<path d="M262 178l-26-15v32zM262 178l26-15v32z" fill="#2b7fd0"/><circle cx="262" cy="178" r="7" fill="#1b5b9b"/>`
+    :`<path d="M280 101l-31-19q-7 19 5 31zM280 101l13-34q18 6 15 25z" fill="#e2183f"/><circle cx="281" cy="100" r="8" fill="#a80f2e"/>`;
+  return `<svg viewBox="0 0 400 372" aria-hidden="true"><defs>
+  <radialGradient id="g${k}" cx=".62" cy=".3" r=".8"><stop offset="0" stop-color="#ff8c95"/><stop offset=".55" stop-color="#f5485f"/><stop offset="1" stop-color="#c9123a"/></radialGradient></defs>
+  <g ${m?'transform="translate(400 0) scale(-1 1)"':''}>
+  ${leg('M205 175L128 92L92 330L76 338','#5b2a43')}${leg('M232 180L262 250L246 344L262 350','#5b2a43')}${leg('M252 172L322 214L330 330L346 336','#5b2a43')}
+  <g class="wing b" style="transform-origin:225px 130px"><path d="M225 132C176 96 122 30 146 10C178-8 230 66 235 128Z" fill="#ffe9ad" stroke="#2e0f20" stroke-width="3"/></g>
+  <g class="belly" ${o}><path d="M86 180Q42 158 18 186Q8 200 22 206Q50 212 70 250Z" fill="#2e0f20"/><path d="M52 171l-8 38M74 176l-12 54" stroke="#fff8e6" stroke-width="7"/>
+  <ellipse cx="150" cy="235" rx="116" ry="93" fill="url(#g${k})"/>
+  <path d="M42 201C62 156 106 142 150 142C200 142 244 162 262 214C230 176 190 166 150 166C104 166 70 178 42 201Z" fill="#2e0f20"/>
+  <path d="M222 214q14 18 8 42" stroke="#ffd0d0" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+  <ellipse cx="236" cy="150" rx="50" ry="43" fill="#2e0f20"/><path d="M206 128q26-22 58-4" stroke="#7a4260" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g class="wing" style="transform-origin:225px 125px"><path d="M228 128C160 118 62 74 70 42C86 10 206 54 238 118Z" fill="#fffdf4" stroke="#2e0f20" stroke-width="3" opacity=".94"/><path d="M222 118C176 90 128 62 88 52M200 104q-40-2-76-16M190 92q-20-24-50-38" fill="none" stroke="#e5c67a" stroke-width="3"/></g>
+  ${leg('M240 180L300 236L296 342L312 348','#2e0f20')}
+  ${ant}<path d="M324 154Q356 168 384 204" fill="none" stroke="#2e0f20" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="300" cy="134" r="40" fill="#4a1c33"/><path d="M268 118q10-20 32-20" stroke="#8a5270" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <circle cx="288" cy="128" r="16" fill="#fff"/><circle cx="318" cy="126" r="16" fill="#fff"/>
+  <g class="eyes"><circle cx="289" cy="129" r="8" fill="#2e0f20"/><circle cx="318" cy="127" r="8" fill="#2e0f20"/><circle cx="292" cy="125" r="3" fill="#fff"/><circle cx="321" cy="123" r="3" fill="#fff"/></g>
+  <g class="lid"><circle cx="288" cy="128" r="17" fill="#4a1c33"/><circle cx="318" cy="126" r="17" fill="#4a1c33"/><path d="M276 130q12 10 24 0M307 128q11 10 22 0" stroke="#fff8e6" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+  ${m?'':'<path d="M275 116l-9-7M283 111l-5-10M329 113l8-7M322 109l4-9" stroke="#2e0f20" stroke-width="4" stroke-linecap="round"/>'}
+  <circle cx="277" cy="150" r="7" fill="#ff7f8f"/><path d="M292 154q10 10 21 1" stroke="#fff8e6" stroke-width="4" stroke-linecap="round" fill="none"/>${extra}</g>
+  <g class="tat" style="transform-origin:${bx}px 235px"><g fill="#2e0f20" text-anchor="middle"><text x="${bx}" y="244" font-family="Lobster,cursive" font-size="50">Abimbola</text>
+  <path d="M${bx} 304c-28-18-20-38-8-36q6 1 8 8q2-7 8-8c12-2 20 18-8 36Z"/><path d="M${bx-62} 262q22 14 44 6M${bx+62} 262q-22 14-44 6" fill="none" stroke="#2e0f20" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="scan"><circle cx="${bx}" cy="235" r="82" fill="#2e0f20" stroke="#fff8e6" stroke-width="7"/>${larva(bx-34,208,10)}${larva(bx+26,200,-20)}${larva(bx-4,254,40)}<path d="M${bx+42} 262c-16-10-12-22-5-21q4 1 5 5q1-4 5-5c7-1 11 11-5 21Z" fill="#e2183f"/></g></g></svg>`;
+}
+
+/* ---------- the pair ---------- */
+const lines={
+f:["I'm glowing. Also, I'm leaking.","Abimbola tapped me! Tell everybody.","The tattoo hurt. You're worth it.","I've never even held a wing.","The babies kick when they hear your name.","Careful, that's my good leg.","I crave suya at 2 a.m."],
+m:["Male and pregnant. Next question.","My back hurts, Abimbola.","I cried getting this tattoo.","I'm saving myself. Clearly it didn't work.","Do I look fat in this blood?","Tell her I said bzzz.","My ankles are swollen. All six."]};
+const bugs=['f','m'].map((k,i)=>{
+  const el=document.createElement('figure'),name=i?'Zimbola':'Buzzola';
+  el.innerHTML=`<button class="bug" id="bug-${k}" aria-label="Tap ${name}, the pregnant ${i?'male':'female'} mosquito tattooed Abimbola">${draw(k)}</button><span class="say" role="status"></span><figcaption>${name}, ${i?'the father-to-be':'the mother-to-be'}</figcaption>`;
+  pair.append(el);
+  return{k,i,el,btn:el.firstChild,say:el.children[1],eyes:el.querySelector('.eyes'),x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:0,spin:0,s:1,last:-1};
+});
+function speak(b,t){b.say.textContent=t;b.say.classList.add('on');clearTimeout(b.st);b.st=setTimeout(()=>b.say.classList.remove('on'),2600)}
+function face(b,c,ms){b.el.classList.add(c);clearTimeout(b['t'+c]);b['t'+c]=setTimeout(()=>b.el.classList.remove(c),ms)}
+function grow(b,s){b.s=s;b.el.style.setProperty('--s',s)}
+function hearts(b,n=6){
+  if(calm)return;
+  const r=b.btn.getBoundingClientRect(),q=stage.getBoundingClientRect();
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');h.className='fx';
+    h.innerHTML='<svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 27C-6 12 2-2 10 1q4 1 5 6q1-5 5-6c8-3 16 11-5 26Z" fill="#e2183f"/></svg>';
+    stage.append(h);
+    const x=r.left-q.left+r.width*(.25+Math.random()*.5),y=r.top-q.top+r.height*.5;
+    h.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:1},{transform:`translate(${x+(Math.random()-.5)*160}px,${y-140-Math.random()*90}px) scale(${.7+Math.random()*.7})`,opacity:0}],{duration:900+Math.random()*600,easing:'ease-out'}).onfinish=()=>h.remove();
+  }
+}
+
+/* ---------- countdown to labour ---------- */
+const NEED=8;let taps=0;
+function care(){
+  if(taps>=NEED)return;
+  taps++;const left=NEED-taps,b=$('birth');
+  b.style.setProperty('--p',taps/NEED*100+'%');
+  b.textContent=left?`Babies due in ${left} tap${left>1?'s':''}`:'Deliver the babies!';
+  if(!left){b.disabled=false;b.classList.add('go');speak(bugs[0],"Abimbola, it's time!");speak(bugs[1],"My water broke. All of it.")}
+}
+
+/* ---------- tapping and dragging ---------- */
+bugs.forEach(b=>{
+  let sx,sy,moved=false;
+  b.btn.onpointerdown=e=>{sx=e.clientX-b.x;sy=e.clientY-b.y;b.sx=e.clientX;b.sy=e.clientY;b.drag=true;moved=false};
+  addEventListener('pointermove',e=>{
+    if(!b.drag)return;
+    if(!moved&&Math.hypot(e.clientX-b.sx,e.clientY-b.sy)<8)return;
+    if(!moved){moved=true;speak(b,pick(["Wheeee!","Put me down, I'm expecting!","Easy! Precious cargo."]))}
+    const nx=e.clientX-sx,ny=e.clientY-sy;b.vx=(nx-b.x)*.6;b.vy=(ny-b.y)*.6;b.x=nx;b.y=ny;
+  });
+  const up=()=>b.drag=false;addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  b.btn.onclick=()=>{
+    if(moved){moved=false;return}
+    let n;do n=Math.random()*lines[b.k].length|0;while(n===b.last);b.last=n;
+    b.vy-=9;hearts(b);face(b,'shut',700);care();speak(b,lines[b.k][n]);chirp(b.i);
+  };
+});
+addEventListener('pointermove',e=>bugs.forEach(b=>{
+  const r=b.btn.getBoundingClientRect(),dx=e.clientX-r.left-r.width*(b.i?.25:.75),dy=e.clientY-r.top-r.height*.35,d=Math.hypot(dx,dy)||1,k=Math.min(6,d/30);
+  b.eyes.setAttribute('transform',`translate(${dx/d*k*(b.i?-1:1)} ${dy/d*k})`);
+}));
+let t0=performance.now();
+function tick(t){
+  const f=Math.min(3,(t-t0)/16.7);t0=t;
+  for(const b of bugs){
+    if(!b.drag){b.vx+=(b.tx-b.x)*.035*f;b.vy+=(b.ty-b.y)*.035*f;b.vx*=.86**f;b.vy*=.86**f;b.x+=b.vx*f;b.y+=b.vy*f}
+    b.spin*=.93**f;
+    const p=t/1000+b.i*2,hx=calm?0:Math.sin(p*1.3)*7,hy=calm?0:Math.sin(p*2.1)*9;
+    b.el.style.transform=`translate(${b.x+hx}px,${b.y+hy}px) rotate(${Math.max(-25,Math.min(25,b.vx*.9))+b.spin}deg)`;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---------- actions ---------- */
+let busy=false;
+const hold=(ms,f)=>{busy=true;setTimeout(()=>{busy=false;f&&f()},ms)};
+$('feed').onclick=()=>{
+  care();
+  bugs.forEach(b=>{
+    const r=b.btn.getBoundingClientRect(),q=stage.getBoundingClientRect(),d=document.createElement('div');d.className='fx';
+    d.innerHTML='<svg width="64" height="80" viewBox="0 0 64 80"><path d="M32 2C42 24 60 36 60 53a28 26 0 0 1-56 0C4 36 22 24 32 2Z" fill="#e2183f"/><path d="M14 52q0 12 10 17" stroke="#ff9aa6" stroke-width="5" stroke-linecap="round" fill="none"/><text x="33" y="60" font-family="Titan One,sans-serif" font-size="22" fill="#fff" text-anchor="middle">AC</text></svg>';
+    stage.append(d);
+    const x=r.left-q.left+r.width*(b.i?.04:.96)-32,y=r.top-q.top+r.height*.52-40;
+    d.animate([{transform:`translate(${x}px,-90px)`},{transform:`translate(${x}px,${y}px)`,offset:.75},{transform:`translate(${x}px,${y}px) scale(.1)`}],{duration:calm?1:800,easing:'ease-in'}).onfinish=()=>{
+      d.remove();grow(b,Math.min(1.14,b.s+.035));face(b,'shut',900);
+      speak(b,b.i?pick(["Burp. Pardon me.","AC! So cool and refreshing.","I'm eating for forty."]):pick(["Mmm. AC, my type.","Group AC. Chilled, just right.","One more for the babies."]));
+    };
+  });
+};
+$('peek').onclick=()=>{care();bugs.forEach(b=>face(b,'peek',3200));speak(bugs[0],"They have your smile, Abimbola.");speak(bugs[1],"Three?! I was told two.")};
+$('kiss').onclick=()=>{
+  if(busy)return;care();
+  const [a,b]=bugs.map(b=>b.btn.getBoundingClientRect()),wide=Math.abs(a.left-b.left)>a.width*.8,w=a.width;
+  if(wide){bugs[0].tx=w*.12;bugs[1].tx=-w*.12}else{bugs[0].ty=20;bugs[1].ty=-20}
+  bugs.forEach(b=>face(b,'shut',900));
+  setTimeout(()=>{$('sign').classList.add('on');bugs.forEach(b=>{b.tx=(b.i?1:-1)*(wide?w*.1:0);b.ty=0;b.vx+=(b.i?1:-1)*16});speak(bugs[0],"We're virgins, please!");speak(bugs[1],"Not in front of Abimbola.")},800);
+  hold(3300,()=>{$('sign').classList.remove('on');bugs.forEach(b=>b.tx=0)});
+};
+$('swat').onclick=()=>{
+  if(busy)return;care();
+  $('shoe').animate([{transform:'translate(60vw,-20vh) rotate(60deg)',opacity:1},{transform:'translate(-50%,10vh) rotate(-20deg)',opacity:1,offset:.45},{transform:'translate(-50%,10vh) rotate(-14deg)',opacity:1,offset:.65},{transform:'translate(-90vw,60vh) rotate(-90deg)',opacity:1}],{duration:calm?600:1100,easing:'ease-in-out'});
+  bugs.forEach(b=>{b.tx=(b.i?1:-1)*50;b.ty=-30;if(!calm)b.spin=(b.i?1:-1)*360});
+  setTimeout(()=>{speak(bugs[0],"In my condition?!");speak(bugs[1],"Missed! Your name protects us.")},700);
+  hold(1500,()=>bugs.forEach(b=>b.tx=b.ty=0));
+};
+$('ok').onclick=e=>{$('stamp').innerHTML='Approved by<br>Abimbola';$('stamp').classList.add('on');e.currentTarget.textContent='Stamped. It is official';bugs.forEach(b=>speak(b,"We're official!"))};
+
+/* ---------- sound ---------- */
+let ac,gain,osc=[];
+function chirp(i){if(osc[i]&&ac.state==='running'){const f=osc[i].frequency,n=ac.currentTime;f.cancelScheduledValues(n);f.setValueAtTime(i?620:460,n);f.linearRampToValueAtTime(i?980:760,n+.12);f.linearRampToValueAtTime(i?620:460,n+.4)}}
+$('buzz').onclick=e=>{
+  const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
+  try{
+    if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);
+      osc=[460,620].map(f=>{const o=ac.createOscillator(),l=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;l.frequency.value=5+f/200;g.gain.value=14;l.connect(g).connect(o.frequency);o.connect(gain);o.start();l.start();return o})}
+    ac.resume();gain.gain.setTargetAtTime(on?.025:0,ac.currentTime,.05);
+    b.setAttribute('aria-pressed',on);b.textContent=on?'Turn buzzing off':'Turn buzzing on';
+  }catch(_){b.textContent='No sound here'}
+};
+
+/* ---------- finale: the babies spell her name, then a heart ---------- */
+const nur=$('nursery'),cv=nur.querySelector('canvas'),cx=cv.getContext('2d');
+let kids=[],W,H,run=0,phase=0,timers=[];
+function shape(kind){
+  const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=W;c.height=H;
+  const mid=H*.4;
+  if(kind==='name'){
+    g.textAlign='center';g.textBaseline='middle';g.font='100px "Titan One",sans-serif';
+    const s=Math.min(190,100*(W*.9)/g.measureText('Abimbola').width);g.font=s+'px "Titan One",sans-serif';g.fillText('Abimbola',W/2,mid);
+  }else{
+    const s=Math.min(W*.4,H*.3)/16;g.beginPath();
+    for(let a=0;a<6.3;a+=.05)g.lineTo(W/2+s*16*Math.sin(a)**3,mid-s*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)));
+    g.fill();
+  }
+  const d=g.getImageData(0,0,W,H).data,all=[];let area=0;
+  for(let i=3;i<d.length;i+=4)if(d[i]>128)area++;
+  const st=Math.max(4,Math.sqrt(area/520));
+  for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st)if(d[((y|0)*W+(x|0))*4+3]>128)all.push([x,y]);
+  for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}
+  return{pts:all,st};
+}
+function aim(kind){const{pts,st}=shape(kind);while(kids.length<pts.length){const s=kids.length%2;kids.push({x:W*(s?.7:.3)+Math.random()*30,y:H*.8,vx:(Math.random()-.5)*26,vy:-Math.random()*22,s,p:Math.random()*9})}
+  kids.forEach((k,i)=>{const p=pts[i%pts.length];k.tx=p[0];k.ty=p[1];k.z=st*.62;if(calm){k.x=k.tx;k.y=k.ty}})}
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+function fly(t){
+  if(!run)return;cx.clearRect(0,0,W,H);
+  for(const k of kids){
+    if(!calm){k.vx=(k.vx+(k.tx-k.x)*.012)*.89;k.vy=(k.vy+(k.ty-k.y)*.012)*.89;k.x+=k.vx;k.y+=k.vy}
+    k.w=calm?1:Math.sin(t/28+k.p);k.dx=k.x+(calm?0:Math.sin(t/300+k.p)*1.2);k.dy=k.y+(calm?0:Math.cos(t/260+k.p)*1.2);
+  }
+  cx.fillStyle='#fffdf4';
+  for(const{dx:x,dy:y,z,w}of kids){cx.beginPath();cx.ellipse(x-z*.6,y-z*.8,z*.95,z*.4,.7+w*.35,0,7);cx.ellipse(x+z*.6,y-z*.8,z*.95,z*.4,-.7-w*.35,0,7);cx.fill()}
+  for(const k of kids){cx.fillStyle=phase?(k.s?'#b30f31':'#e2183f'):'#2e0f20';cx.beginPath();cx.arc(k.dx,k.dy,k.z*.8,0,7);cx.fill()}
+  requestAnimationFrame(fly);
+}
+const say=['520 babies, and the first word they learned was your name.','They also learned this one. It means: I remembered you today.'];
+function show(p){phase=p;aim(p?'heart':'name');$('line').textContent=say[p].replace('520',kids.length)}
+$('birth').onclick=async()=>{
+  try{await document.fonts.load('100px "Titan One"')}catch(_){}
+  nur.classList.add('on');document.body.style.overflow='hidden';size();kids=[];run=1;show(0);requestAnimationFrame(fly);$('back').focus();
+  timers=[setInterval(()=>show(phase?0:1),6500)];
+};
+function leave(){
+  run=0;timers.forEach(clearInterval);nur.classList.remove('on');document.body.style.overflow='';
+  taps=0;const b=$('birth');b.disabled=true;b.classList.remove('go');b.style.setProperty('--p','0%');b.textContent=`Next babies due in ${NEED} taps`;
+  bugs.forEach(b=>grow(b,1));speak(bugs[0],"Still a virgin, by the way.");speak(bugs[1],"Pregnant again. Don't ask.");$('feed').focus({preventScroll:true});
+}
+$('back').onclick=leave;
+nur.addEventListener('keydown',e=>{if(e.key==='Escape')leave();if(e.key==='Tab')e.preventDefault()});
+addEventListener('resize',()=>{if(run){size();show(phase)}});
+setTimeout(()=>speak(bugs[0],"Abimbola! We've been waiting for you."),900);
+setTimeout(()=>speak(bugs[1],"Look, we got your name done!"),1900);
+}
+</script>
+</body>
+</html>
